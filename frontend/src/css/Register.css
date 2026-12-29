@@ -1,0 +1,107 @@
+/* Les styles de base (grille, champs, boutons...) viennent de login.css */
+
+.auth__card--wide { max-width: 460px; }
+
+/* Les radios servent uniquement d'interrupteur CSS : on les masque */
+.role-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Sélecteur Candidat / Recruteur ---------- */
+.role-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  background: var(--jd-soft);
+  border-radius: 6px;
+}
+
+.role-switch label {
+  padding: 12px 8px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--jd-muted);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.role-switch label small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Onglet actif */
+#role-candidat:checked ~ .role-switch label[for="role-candidat"],
+#role-recruteur:checked ~ .role-switch label[for="role-recruteur"] {
+  color: var(--jd-white);
+  background: var(--jd-red);
+  box-shadow: 0 4px 12px rgba(220, 11, 61, 0.25);
+}
+
+/* Focus clavier visible sur l'onglet */
+#role-candidat:focus-visible ~ .role-switch label[for="role-candidat"],
+#role-recruteur:focus-visible ~ .role-switch label[for="role-recruteur"] {
+  outline: 2px solid var(--jd-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Champs propres à chaque rôle ---------- */
+.fields { display: flex; flex-direction: column; gap: 18px; }
+
+.fields--recruteur { display: none; }
+
+#role-recruteur:checked ~ form .fields--candidat { display: none; }
+#role-recruteur:checked ~ form .fields--recruteur { display: flex; }
+
+.fields__title {
+  margin: 4px 0 0;
+  padding-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-top: 1px solid var(--jd-line);
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+/* Champ fichier */
+.field input[type="file"] {
+  height: auto;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--jd-muted);
+  background: var(--jd-soft);
+  border: 1px dashed var(--jd-line);
+}
+.field input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--jd-ink);
+  background: var(--jd-white);
+  border: 1px solid var(--jd-line);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.field__hint {
+  font-size: 12px;
+  color: var(--jd-muted);
+}
+
+@media (max-width: 520px) {
+  .form__grid { grid-template-columns: 1fr; }
+}
